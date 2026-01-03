@@ -1,29 +1,24 @@
-import { useState, useEffect } from "react";
+import {  useEffect } from "react";
+import { useBreeds } from "../hooks/useBreeds";
 
 export const DogBreeds = () => {
-    const [data, setData] = useState({});
-    const getBreeds = ()=>{
-        fetch("https://dog.ceo/api/breeds/list/all")
-            .then(Response=>Response.json())
-            .then(data=>{
-                setData(data.message);
-                console.log(data);
-            });
-    };
-
+    
+    const {breeds, fetchBreeds }=useBreeds();
     useEffect(()=>{
-        getBreeds();
+        fetchBreeds();
     },[]);
 
     return (<>
         {
-        Object.keys(data).length === 0 ? (
+        Object.keys(breeds).length === 0 ? (
             <h1>Cargando razas...</h1>
         ) : (
-            <ul>
-                {Object.keys(data).map(breed => (
-                    <li key={breed}>{breed}</li>
-                ))}
+            <ul >
+                {
+                    breeds.map(raza=>
+                        <li>{raza.raza} {raza.subraza&&raza.subraza}</li>
+                    )
+                }
             </ul>)
         }
     </>);

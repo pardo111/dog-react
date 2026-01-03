@@ -1,32 +1,14 @@
+import { useEffect } from "react";
 import { Random } from "../components/Random";
-import { useEffect, useState } from "react"
-
+import { useFetch } from "../hooks/useRandomDog";
 
 export const RandomDog = () => {
 
+    const { loading, dog, execute } = useFetch("https://dog.ceo/api/breeds/image/random");
 
-    const [dog, setDog] = useState("");
-    const [loading, setLoading] = useState(true);
-
-
-    const getRandomDog = () => {
-        setLoading(true);
-        console.log("click");
-        setTimeout(() => {
-            fetch("https://dog.ceo/api/breeds/image/random")
-                .then((response) => response.json())
-                .then(data => {
-                    setDog(data.message);
-                    setLoading(false);
-                });
-        }, 1000);
-    }
     useEffect(() => {
-        getRandomDog();
+        execute();
     }, []);
-
-
-
     return (<main
         className="min-h-screen min-w-screen max-w-screen flex flex-col flex-wrap items-center justify-around bg-blue-300 text-white gap-4 p-2 m-0 " >
         <h1 className="
@@ -40,13 +22,13 @@ export const RandomDog = () => {
         <section className="
         fixed bottom-8
         ">
-            <button 
-            disabled={loading}
-            className="
+            <button
+                disabled={loading}
+                className="
             bg-green-500 hover:bg-blue-600 p-3 rounded text-white font-bold hover:scale-102 transition duration-200   
             active:scale-95 disabled:opacity-50
             "
-                onClick={getRandomDog}
+                onClick={execute}
 
             >
                 Obtener otro perro random
